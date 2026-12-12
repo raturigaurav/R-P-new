@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rahul &amp; Priyanka</title>
+<meta name="claude:search" content="A wedding invitation website. Guests tap a seal to open it, then see a countdown, venue map, list of functions and wish lanterns. White, indigo and gold design.">
+<!-- DETAILS: Groom Rahul | Bride Priyanka | R & P | 26 JAN 2027 | rishikesh
+     Functions: Mehandi, haldi, barat, reception | RAturi and family
+     Map: https://maps.app.goo.gl/KvKtyW2krSkit8Gv6 -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--tint:#fbf7ec;--ink:#1c2748;--blue:#3f62a8;--sun:#f2c96b;--gold:#b88a24;--green:#2f6b4f;--ruby:#b5322c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,sans-serif;scroll-behavior:smooth}
+body.locked{overflow:hidden;height:100%}
+h1,h2,h3,.num{font-family:'Cormorant Garamond',serif;line-height:1.1}
+section,footer{padding:72px 20px;text-align:center;position:relative}
+.alt{background:var(--tint)}
+h2{font-size:38px;color:var(--blue);margin-bottom:28px}
+h3{font-size:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;margin:8px;border:1.5px solid var(--gold);border-radius:40px;background:var(--ink);color:#fff;font:600 16px Mukta,sans-serif;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ruby);outline-offset:3px}
+.grid{display:grid;gap:16px;max-width:680px;margin:auto;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border:1px solid var(--sun);border-radius:140px 140px 14px 14px;padding:36px 20px 24px;background:#fff}
+.mono{font:700 52px 'Cormorant Garamond',serif;color:var(--gold)}
+#open{position:fixed;inset:0;z-index:20;background:var(--tint);display:grid;place-items:center;transition:opacity .7s 1.2s,visibility 0s 1.9s}
+#open.go{opacity:0;visibility:hidden}
+#seal{width:150px;height:150px;border-radius:50%;border:6px double var(--sun);background:var(--ruby);color:#fff;font:700 40px 'Cormorant Garamond',serif;cursor:pointer;transition:transform 1.1s}
+.go #seal{transform:scale(1.5) rotate(20deg)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.hero>*{position:relative}
+#sunbg{position:absolute;top:8%;left:50%;width:min(520px,110vw);margin-left:calc(min(520px,110vw)/-2);opacity:.3}
+h1{font-size:clamp(56px,17vw,110px);margin:70px 0 16px}
+h1 span{display:block;font-size:.5em;color:var(--gold)}
+.count{display:flex;justify-content:center;gap:8px}
+.count div{width:76px;padding:12px 0;border-bottom:3px solid var(--sun)}
+.num{font-size:40px;display:block}
+ol{list-style:none;max-width:380px;margin:auto}
+li{border-left:2px solid var(--sun);padding:0 0 32px 32px;text-align:left;position:relative;counter-increment:f}
+li::before{content:counter(f);position:absolute;left:-17px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:32px}
+li a{display:inline-block;min-height:44px;line-height:44px;color:var(--blue)}
+.map{display:block;max-width:480px;margin:24px auto}
+.map svg{width:100%;border:1px solid var(--sun);border-radius:14px}
+.rv{opacity:0;transform:translateY(20px);transition:.8s}
+.rv.in{opacity:1;transform:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%}
+#path{position:absolute;top:0;left:0;pointer-events:none;z-index:4}
+.lan{position:fixed;bottom:-60px;width:36px;height:48px;border-radius:14px 14px 6px 6px;background:var(--sun);box-shadow:0 0 30px 10px #f2c96b88;pointer-events:none;z-index:9;animation:up 6s ease-in forwards}
+@keyframes up{to{transform:translateY(-115vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}#fx{display:none}}
+</style>
+</head>
+<body class="locked">
+<div id="open"><div style="text-align:center"><button id="seal" aria-label="Open invitation">R &amp; P</button><p>Tap to open</p></div></div>
+
+<main>
+<section class="hero">
+ <svg id="sunbg" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="52" fill="#f2c96b"/><g id="rays" fill="none" stroke="#b88a24" stroke-width="2.5"></g></svg>
+ <h1>Rahul<span>&amp;</span>Priyanka</h1>
+ <p>Wedding Invitation</p>
+ <h3>26 JAN 2027</h3>
+ <a class="btn" href="#countdown">Save the Date</a>
+ <p>Scroll down ↓</p>
+</section>
+
+<section class="alt"><h2 class="rv">The couple</h2><div class="grid">
+ <div class="card rv"><div class="mono">R</div><p>Groom</p><h3>Rahul</h3></div>
+ <div class="card rv"><div class="mono">P</div><p>Bride</p><h3>Priyanka</h3></div>
+</div></section>
+
+<section id="countdown"><h2 class="rv">Counting the days</h2><div class="count rv" id="count"></div></section>
+
+<section class="alt"><h2 class="rv">Venue</h2>
+ <h3 class="rv">rishikesh</h3><p class="rv">26 JAN 2027</p>
+ <a class="map rv" href="https://maps.app.goo.gl/KvKtyW2krSkit8Gv6" target="_blank" rel="noopener" aria-label="Open map">
+  <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#fff"/><path d="M0 150C90 90 170 200 250 130S350 60 400 80" fill="none" stroke="#3f62a8" stroke-width="22" opacity=".35"/><path d="M40 0L140 200M0 60L400 140" stroke="#f2c96b" stroke-width="6"/><path d="M200 100c-30-35-20-60 0-60s30 25 0 60z" fill="#b5322c"/><circle cx="200" cy="63" r="7" fill="#fff"/><text x="200" y="125" text-anchor="middle" font-size="20" fill="#1c2748">rishikesh</text></svg>
+ </a>
+ <button class="btn" id="cal">Add to Calendar</button>
+ <a class="btn" href="https://maps.app.goo.gl/KvKtyW2krSkit8Gv6" target="_blank" rel="noopener">Get Directions</a>
+</section>
+
+<section><h2 class="rv">Functions</h2><ol id="events"></ol></section>
+
+<footer class="alt"><h2 class="rv">Rahul &amp; Priyanka</h2><p>26 JAN 2027, rishikesh</p><p class="rv">RAturi and family</p>
+ <button class="btn" id="wish">Release a Wish Lantern</button></footer>
+</main>
+<svg id="path" aria-hidden="true"><path id="dots" fill="none" stroke="#3f62a8" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 15" opacity=".4"/><path id="trail" fill="none" stroke="#3f62a8" stroke-width="2" stroke-dasharray="12 12" opacity=".4"/><g id="plane" opacity=".6"><path d="M34 0L-22-22-10 0-22 22z" fill="#3f62a8"/><path d="M34 0L-10 0-22 22z" fill="#f2c96b"/><text x="-40" y="5" fill="#b5322c" font-size="16">♥</text></g></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* sun rays */
+for(let i=0;i<20;i++)$('rays').innerHTML+=`<path d="M0-58q8-9 0-18t0-20" transform="rotate(${i*18})"/>`;
+
+/* functions */
+['Mehandi','haldi','barat','reception'].forEach(n=>$('events').innerHTML+=`<li class="rv"><h3>${n}</h3><p>rishikesh</p><a href="https://maps.app.goo.gl/KvKtyW2krSkit8Gv6" target="_blank" rel="noopener">Directions</a></li>`);
+
+/* opening */
+$('seal').onclick=()=>{$('open').classList.add('go');document.body.classList.remove('locked');setTimeout(draw,100)};
+
+/* countdown, IST */
+function tick(){let s=Math.floor((Date.parse('2027-01-26T00:00:00+05:30')-Date.now())/1000);
+ $('count').innerHTML=s<=0?'<h3>Just Married</h3>':[[s/86400,'days'],[s/3600%24,'hours'],[s/60%60,'mins'],[s%60,'secs']].map(([v,l])=>`<div><span class="num">${Math.floor(v)}</span>${l}</div>`).join('')}
+tick();setInterval(tick,1000);
+
+/* calendar */
+$('cal').onclick=()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//invite//EN','BEGIN:VEVENT','UID:rp-20270126@invite','DTSTAMP:20261212T000000Z','DTSTART;VALUE=DATE:20270126','SUMMARY:Rahul & Priyanka Wedding','LOCATION:rishikesh','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ if(dl)dl.save({filename:'wedding.ics',data:t}).catch(()=>{})};
+let dl=null;$('cal').hidden=true;window.claude?.use('downloads').then(d=>{dl=d;$('cal').hidden=!d});
+
+/* lanterns */
+$('wish').onclick=()=>[20,48,74].forEach((x,i)=>{const d=document.createElement('div');d.className='lan';d.style.left=x+'%';d.style.animationDelay=i*.4+'s';document.body.append(d);setTimeout(()=>d.remove(),8000)});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* plane path */
+let len=0,H=0;
+function build(){const s=$('path');s.style.height=0;const w=document.documentElement.clientWidth;H=document.querySelector('main').offsetHeight;
+ s.setAttribute('width',w);s.style.height=H+'px';
+ let d=`M${w*.5} 0`,y=0,i=0;const step=H/6;
+ for(;i<6;i++){const x=w*(i%2?.1:.9),px=i?w*(i%2?.9:.1):w*.5;d+=`C${px} ${y+step/2} ${x} ${y+step/2} ${x} ${y+step}`;y+=step}
+ $('dots').setAttribute('d',d);$('trail').setAttribute('d',d);len=$('dots').getTotalLength();draw()}
+function draw(){const y=Math.min(H,scrollY+innerHeight*.42);let a=0,b=len;
+ for(let i=0;i<18;i++){const m=(a+b)/2;$('dots').getPointAtLength(m).y<y?a=m:b=m}
+ const p=$('dots').getPointAtLength(a),q=$('dots').getPointAtLength(a+2);
+ $('plane').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y-p.y,q.x-p.x)*57.3})`);
+ let dash='',u=0;while(u+24<a){dash+='12 12 ';u+=24}$('trail').style.strokeDasharray=dash+'0 '+len;
+ if(!calm)$('sunbg').style.transform=`translateY(${scrollY*.35}px)`}
+addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});
+new ResizeObserver(build).observe(document.querySelector('main'));
+
+/* petals, glitter, glow */
+if(!calm){const c=$('fx'),g=c.getContext('2d');let W,h,m=null,trail=[];
+ const size=()=>{const r=Math.min(devicePixelRatio,2);W=innerWidth;h=innerHeight;c.width=W*r;c.height=h*r;g.scale(r,r)};size();addEventListener('resize',size);
+ const R=Math.random,petals=[...Array(innerWidth<600?10:18)].map(()=>[R(),R(),R()*6]),stars=[...Array(28)].map(()=>[R(),R(),R()*6]);
+ addEventListener('pointermove',e=>{if(e.pointerType=='mouse')trail.push([e.clientX,e.clientY,1])},{passive:true});
+ addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')trail.push([e.clientX,e.clientY,1.6])},{passive:true});
+ (function loop(t=0){g.clearRect(0,0,W,h);
+  if(!document.body.classList.contains('locked')){
+   petals.forEach(p=>{p[1]=(p[1]+.0007)%1;g.fillStyle='#f0a830aa';g.beginPath();g.ellipse(p[0]*W+Math.sin(t/1200+p[2])*24,p[1]*h,7,4,t/1500+p[2],0,7);g.fill()});
+   stars.forEach(s=>{const x=s[0]*W,y=s[1]*h,r=2+3*Math.abs(Math.sin(t/1400+s[2]));g.fillStyle='#d9ac4788';g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill()})}
+  trail=trail.slice(-12).filter(q=>(q[2]-=.04)>0);
+  trail.forEach(q=>{g.fillStyle=`rgba(242,180,60,${Math.min(.18,q[2]*.18)})`;g.beginPath();g.arc(q[0],q[1],18+R()*3,0,7);g.fill()});
+  requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
