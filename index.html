@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubh Vivah</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f4c4a;--deep:#093231;--rani:#b81d5b;--gold:#f2a81d;--paper:#fffdf7;--ink:#24302f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Mukta,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;text-align:center}
+h1,h2,h3{font-family:'Rozha One',serif;font-weight:400;line-height:1.25}
+h2{font-size:2rem;color:var(--rani);margin-bottom:1rem}
+section{padding:4rem 1.25rem;max-width:760px;margin:auto}
+button,.btn{font:600 1rem Mukta,sans-serif;background:var(--gold);color:var(--deep);border:0;border-radius:99px;padding:.7rem 1.4rem;cursor:pointer;text-decoration:none;display:inline-block;margin:.3rem}
+#cover{position:fixed;inset:0;z-index:9;display:grid;place-content:center;background:var(--deep);color:var(--paper);padding:1rem;transition:transform 1s ease,visibility 1s}
+#cover.open{transform:translateY(-100%);visibility:hidden}
+#lang{position:fixed;top:.6rem;right:.6rem;z-index:10}
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;background:var(--teal);color:var(--paper);padding:4rem 1rem}
+header h1{font-size:clamp(2.6rem,11vw,5rem);color:var(--gold)}
+.photo{width:min(280px,75vw);aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 12px 12px;border:5px solid var(--gold);background:var(--deep)}
+#count{display:flex;justify-content:center;gap:1.5rem}
+#count b{display:block;font:2.4rem 'Rozha One';color:var(--teal)}
+.event{border-top:2px solid var(--gold);padding:1.5rem 0}
+.event h3{font-size:1.5rem;color:var(--teal)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#eee}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0;pointer-events:none;z-index:8;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(40px,105vh) rotate(500deg)}}
+footer{background:var(--deep);color:var(--paper);padding:2rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.petal{display:none}}
+</style>
+</head>
+<body>
+<button id="lang"></button>
+<div id="cover">
+  <h2 data-t="invite"></h2>
+  <h1 data-t="names"></h1><br>
+  <p><button id="openBtn" data-t="open"></button></p>
+</div>
+<header>
+  <p data-t="ganesh"></p>
+  <img class="photo" src="images/couple.jpg" alt="">
+  <h1 data-t="names"></h1>
+  <p data-t="dateText"></p>
+  <p data-t="venue"></p>
+</header>
+<section><h2 data-t="countTitle"></h2><div id="count"></div></section>
+<section><h2 data-t="storyTitle"></h2><p data-t="story"></p></section>
+<section><h2 data-t="eventsTitle"></h2><div id="events"></div></section>
+<section><h2 data-t="galleryTitle"></h2>
+  <div class="gallery"><img src="images/1.jpg" alt=""><img src="images/2.jpg" alt=""><img src="images/3.jpg" alt=""></div>
+</section>
+<section><h2 data-t="venueTitle"></h2><p data-t="venue"></p><a class="btn" id="map" target="_blank" data-t="mapBtn"></a></section>
+<section><h2 data-t="rsvpTitle"></h2><a class="btn" id="rsvp" target="_blank" data-t="rsvpBtn"></a></section>
+<footer data-t="footer"></footer>
+
+<script>
+/* ========= EDIT YOUR DETAILS HERE ========= */
+const WEDDING_DATE = "2027-02-14T19:00:00+05:30";
+const WHATSAPP = "910000000000";           // country code + number
+const MAP_QUERY = "Your Venue, Your City";
+const TEXT = {
+ en:{names:"Groom ♥ Bride",invite:"You are warmly invited",open:"Open invitation",ganesh:"॥ Shri Ganeshaya Namah ॥",
+  dateText:"Sunday, 14 February 2027",venue:"Venue name, City",countTitle:"Counting down",
+  storyTitle:"Our story",story:"Write a few lines about how you met.",eventsTitle:"Celebrations",
+  galleryTitle:"Moments",venueTitle:"How to reach",mapBtn:"Open in Google Maps",rsvpTitle:"Will you join us?",
+  rsvpBtn:"Reply on WhatsApp",rsvpMsg:"We will be there!",footer:"With love from both families",
+  units:["Days","Hours","Minutes","Seconds"],
+  events:[["Haldi","13 February, 10 am","Venue name"],["Sangeet","13 February, 7 pm","Venue name"],["Wedding","14 February, 7 pm","Venue name"]]},
+ hi:{names:"वर ♥ वधू",invite:"आप सादर आमंत्रित हैं",open:"निमंत्रण खोलें",ganesh:"॥ श्री गणेशाय नमः ॥",
+  dateText:"रविवार, 14 फ़रवरी 2027",venue:"स्थान का नाम, शहर",countTitle:"शुभ घड़ी में शेष",
+  storyTitle:"हमारी कहानी",story:"आप कैसे मिले, इस बारे में कुछ पंक्तियाँ लिखें।",eventsTitle:"मांगलिक कार्यक्रम",
+  galleryTitle:"यादगार पल",venueTitle:"विवाह स्थल",mapBtn:"गूगल मैप पर देखें",rsvpTitle:"क्या आप आएँगे?",
+  rsvpBtn:"व्हाट्सऐप पर बताएँ",rsvpMsg:"हम अवश्य आएँगे!",footer:"दोनों परिवारों की ओर से सप्रेम",
+  units:["दिन","घंटे","मिनट","सेकंड"],
+  events:[["हल्दी","13 फ़रवरी, सुबह 10 बजे","स्थान का नाम"],["संगीत","13 फ़रवरी, शाम 7 बजे","स्थान का नाम"],["विवाह","14 फ़रवरी, शाम 7 बजे","स्थान का नाम"]]}
+};
+/* ========================================== */
+const $=s=>document.querySelector(s);
+let lang="en";
+function render(){
+  const t=TEXT[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("#lang").textContent=lang==="en"?"हिंदी":"English";
+  $("#events").innerHTML=t.events.map(([n,w,p])=>`<div class="event"><h3>${n}</h3><p>${w}<br>${p}</p></div>`).join("");
+  $("#map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(MAP_QUERY);
+  $("#rsvp").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.rsvpMsg)}`;
+  tick();
+}
+function tick(){
+  let s=Math.max(0,(new Date(WEDDING_DATE)-Date.now())/1000|0);
+  const v=[s/86400,s%86400/3600,s%3600/60,s%60].map(Math.floor);
+  $("#count").innerHTML=v.map((n,i)=>`<div><b>${n}</b>${TEXT[lang].units[i]}</div>`).join("");
+}
+function shower(){
+  for(let i=0;i<60;i++){
+    const p=document.createElement("i");p.className="petal";
+    p.style.cssText=`left:${Math.random()*100}vw;background:${i%2?"#f2a81d":"#b81d5b"};animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*2}s`;
+    p.onanimationend=()=>p.remove();document.body.append(p);
+  }
+}
+$("#lang").onclick=()=>{lang=lang==="en"?"hi":"en";render()};
+$("#openBtn").onclick=()=>{$("#cover").classList.add("open");shower()};
+render();setInterval(tick,1000);
+</script>
+</body>
+</html>
