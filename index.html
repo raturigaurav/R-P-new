@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rahul Weds Priyanka</title>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Rozha+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
@@ -92,20 +93,39 @@ div.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radiu
 #border img:first-child{left:0}#border img:last-child{right:0;animation-delay:-1.5s}
 #sound{position:fixed;top:3.8rem;left:.6rem;z-index:10;background:#fff;border-radius:14px;padding:.4rem .6rem;box-shadow:0 4px 16px #0004}
 #sound:not([hidden]){display:flex;align-items:center}#vol{width:120px;accent-color:var(--rani)}
+:root{color-scheme:only light}
+/* opening page: whole picture visible, soft blurred fill around it */
+#cover::before{filter:blur(22px)}
+#cover::after{content:"";position:absolute;inset:0;z-index:-1;background:url(images/background.jpg) center/contain no-repeat;filter:blur(3px) brightness(.75)}
+/* own-drawn border: mango and banana leaves, shubh flowers, bells */
+#border{height:110px;background:url(images/garland.svg) repeat-x top/240px 110px}
+#border img,#border img:first-child,#border img:last-child{top:0;width:min(20vw,130px);z-index:1}
+#border img:last-child{scale:-1 1}
+#border p{position:absolute;top:36px;left:18vw;right:18vw;display:flex;justify-content:space-around}
+#border i{width:34px;height:56px;background:url(images/bell.svg) center/contain no-repeat;transform-origin:top;animation:sway 2.5s ease-in-out infinite alternate}
+#border i:nth-child(even){height:72px;animation-delay:-1.2s}
+body{background-color:#fde9e2}h2{color:#b3231b}
+.ganesh{width:min(190px,48vw);filter:drop-shadow(0 6px 10px #0003)}
+.pichhora{height:44px;background:radial-gradient(circle,#b3231b 5px,transparent 6px) 0 0/22px 22px,#f29a1f;border-block:7px double #ffe27a}
+.wide{width:100%;border-radius:16px;border:4px solid var(--gold);margin:1rem 0}
+.band,.shagun{display:flex;justify-content:center;align-items:flex-end;gap:.6rem}
+.band figure{flex:1;margin:0;background:#fff;border-radius:14px;padding:.5rem;font-weight:600}
+.band img{width:100%;height:90px;object-fit:contain;animation:jig 1.2s ease-in-out infinite}
+.shagun{margin-top:1rem}.shagun img{width:30%;max-width:160px;border-radius:14px}
 </style>
 </head>
 <body>
 <button id="lang"></button>
 <button id="music" aria-label="Play or pause music">♫ ▶</button>
 <audio id="song" src="music.mp3" loop autoplay preload="auto"></audio>
-<div id="sound" hidden><button id="mute"></button><input id="vol" type="range" min="0" max="100" value="60" aria-label="Volume"></div>
+<div id="sound" hidden><button id="mute"></button><input id="vol" type="range" min="0" max="100" value="20" aria-label="Volume"></div>
 <div id="cover">
   <h1 data-t="weds"></h1>
   <p><button id="openBtn" data-t="open"></button></p>
 </div>
 <header>
-  <div id="border"><img src="images/bells-left.png" alt=""><img src="images/bells-right.png" alt=""></div>
-  <div class="om">ॐ</div>
+  <div id="border"><img src="images/banana.svg" alt=""><img src="images/banana.svg" alt=""><p><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p></div>
+  <img class="ganesh" src="images/ganesh.png" alt="श्री गणेश">
   <p data-t="ganesh"></p>
   <p data-t="invite"></p>
   <h1><span data-t="groom"></span><small>&amp;</small><span data-t="bride"></span></h1>
@@ -113,6 +133,9 @@ div.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radiu
   <p data-t="venue"></p>
   <div class="photo"><img src="images/couple.jpg" alt="Rahul and Priyanka" onerror="this.remove()"></div>
 </header>
+<div class="pichhora"></div>
+<section><h2 data-t="pahadTitle"></h2><p data-t="pahad"></p><img class="wide" src="images/pahadi-dance.jpg" alt=""><div class="band"><figure><img src="images/dhol.jpg" alt=""><figcaption data-t="dhol"></figcaption></figure><figure><img src="images/damau.jpg" alt=""><figcaption data-t="damau"></figcaption></figure><figure><img src="images/mashak.svg" alt=""><figcaption data-t="mashak"></figcaption></figure></div><div class="shagun"><img src="images/nath.jpg" alt=""><img src="images/mukut.jpg" alt=""><img src="images/pahunchi.jpg" alt=""></div></section>
+<div class="pichhora"></div>
 <section><h2 data-t="countTitle"></h2><div id="count"></div></section>
 <section><h2 data-t="storyTitle"></h2><p data-t="story"></p></section>
 <section><h2 data-t="eventsTitle"></h2><div id="events"></div></section>
@@ -129,7 +152,7 @@ const WEDDING_DATE = "2027-01-25T19:00:00+05:30";
 const WHATSAPP = "910000000000";           // country code + number
 const MAP_QUERY = "Your Venue, Your City";
 const TEXT = {
- en:{names:"Rahul ♥ Priyanka",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",invite:"Together with our families, we warmly invite you to our wedding",open:"Tap to open",ganesh:"॥ Shri Ganeshaya Namah ॥",
+ en:{names:"Rahul ♥ Priyanka",pahadTitle:"A Garhwali wedding",pahad:"From the hills of Tehri Garhwal, with mangal geet, dhol-damau and mashak baja.",dhol:"Dhol",damau:"Damau",mashak:"Mashak Baja",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",invite:"Together with our families, we warmly invite you to our wedding",open:"Tap to open",ganesh:"॥ Shri Ganeshaya Namah ॥",
   dateText:"Monday, 25 January 2027",venue:"Venue name, City",countTitle:"Counting down",
   storyTitle:"Our story",story:"Write a few lines about how you met.",eventsTitle:"Celebrations",
   galleryTitle:"Moments",venueTitle:"How to reach",mapBtn:"Open in Google Maps",rsvpTitle:"Will you join us?",
@@ -139,7 +162,7 @@ const TEXT = {
     ["Sun · 24","Sunday, 24 January 2027","mehandi.jpg",[["15:00","Mehandi","Mehandi, music and laughter."]]],
     ["Mon · 25","Monday, 25 January 2027","Kirtan.jpg",[["19:00","Shadi","The wedding ceremony."]]],
     ["Tue · 26","Tuesday, 26 January 2027","Griha.jpg",[["06:00","Bidai","The bride sets off in the doli with everyone's blessings.","doli.jpg"],["11:00","Griha Pravesh","Welcoming the bride home."]]]]},
- hi:{names:"राहुल ♥ प्रियंका",groom:"राहुल",bride:"प्रियंका",day:"सोमवार",month:"जनवरी 2027",weds:"राहुल संग प्रियंका",invite:"हमारे परिवारों की ओर से आपको विवाह में सादर आमंत्रण",open:"खोलने के लिए छुएँ",ganesh:"॥ श्री गणेशाय नमः ॥",
+ hi:{names:"राहुल ♥ प्रियंका",pahadTitle:"गढ़वाली ब्यो",pahad:"टिहरी गढ़वाल की परंपरा, मांगल गीत, ढोल-दमाऊ और मशकबाजा के संग।",dhol:"ढोल",damau:"दमाऊ",mashak:"मशकबाजा",groom:"राहुल",bride:"प्रियंका",day:"सोमवार",month:"जनवरी 2027",weds:"राहुल संग प्रियंका",invite:"हमारे परिवारों की ओर से आपको विवाह में सादर आमंत्रण",open:"खोलने के लिए छुएँ",ganesh:"॥ श्री गणेशाय नमः ॥",
   dateText:"सोमवार, 25 जनवरी 2027",venue:"स्थान का नाम, शहर",countTitle:"शुभ घड़ी में शेष",
   storyTitle:"हमारी कहानी",story:"आप कैसे मिले, इस बारे में कुछ पंक्तियाँ लिखें।",eventsTitle:"मांगलिक कार्यक्रम",
   galleryTitle:"यादगार पल",venueTitle:"विवाह स्थल",mapBtn:"गूगल मैप पर देखें",rsvpTitle:"क्या आप आएँगे?",
@@ -217,7 +240,8 @@ custom("rotate.jpg","rotate",img=>{$("header").classList.add("custom");$("header
 
 // music: plays by default; browsers that block it start it on the first tap
 const song=$("#song");
-song.volume=.6;
+song.volume=.2;
+song.muted=false;
 const play=()=>song.play().catch(()=>{});
 const label=()=>{const off=song.muted||song.paused;$("#music").textContent=off?"🔇":"🔊";$("#mute").textContent=off?"Unmute":"Mute"};
 song.onplay=song.onpause=song.onvolumechange=label;
