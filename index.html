@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shubh Vivah</title>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<title>Rahul Weds Priyanka</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Rozha+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--teal:#0f4c4a;--deep:#093231;--rani:#b81d5b;--gold:#f2a81d;--paper:#fffdf7;--ink:#24302f}
 *{box-sizing:border-box;margin:0}
@@ -30,27 +30,94 @@ header h1{font-size:clamp(2.6rem,11vw,5rem);color:var(--gold)}
 @keyframes fall{to{transform:translate(40px,105vh) rotate(500deg)}}
 footer{background:var(--deep);color:var(--paper);padding:2rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.petal{display:none}}
+/* background: your images/bg.jpg over an original dotted pattern */
+body{background:url(images/bg.jpg) center/cover fixed,radial-gradient(circle,#f2a81d55 2px,transparent 3px) 0 0/34px 34px,var(--paper)}
+section{background:#fffdf7e6;border-radius:24px;margin:1.5rem auto;width:calc(100% - 1.5rem)}
+.bloom{position:fixed;z-index:20;pointer-events:none;font-size:22px;animation:bloom 1s ease-out forwards}
+@keyframes bloom{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2) rotate(180deg);opacity:0}}
+header .photo{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+section h2::after{content:"❀ ❀ ❀";display:block;font-size:1rem;color:var(--gold);animation:float 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.bloom{display:none}}
+/* marigold toran, rotating rangoli, music button */
+#toran{position:absolute;top:0;left:0;width:100%;display:flex;justify-content:space-between;pointer-events:none;border-top:6px solid #2f7a3e;overflow:hidden}
+#toran i{width:18px;transform-origin:top;animation:sway 3s ease-in-out infinite alternate;background:radial-gradient(circle,#ffd04a 2px,#f28c18 7px,transparent 9px) top/18px 18px repeat-y}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+header{position:relative;isolation:isolate;overflow:hidden}
+header::before{content:"";position:absolute;z-index:-1;width:min(620px,120vw);aspect-ratio:1;border-radius:50%;opacity:.18;background:repeating-conic-gradient(var(--gold) 0 6deg,transparent 6deg 15deg);mask:repeating-radial-gradient(#000 0 14px,transparent 14px 26px);animation:spin 90s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#music{position:fixed;top:.6rem;left:.6rem;z-index:10}
+summary{cursor:pointer;font-weight:600}summary h3{display:block}summary::after{content:" ▾"}details[open] summary::after{content:" ▴"}
+.event img{width:100%;max-width:420px;border-radius:12px;margin-top:.8rem}
+/* your own images/rotate.jpg and images/topborder.jpg */
+header.custom::before{display:none}
+#rotate{position:absolute;z-index:-1;width:min(620px,120vw);aspect-ratio:1;object-fit:cover;border-radius:50%;opacity:.3;animation:spin 90s linear infinite}
+#toran.custom{border:0}#toran img{width:100%;height:110px;object-fit:cover}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:1rem}
+.tab{background:#fff;border:2px solid var(--gold)}.tab[aria-expanded=true]{background:var(--rani);border-color:var(--rani);color:#fff}
+.dayimg{width:100%;max-width:420px;border-radius:12px;margin-top:.8rem}
+#events ol{list-style:none;padding:0 0 0 1.2rem;margin-top:1rem;border-left:2px solid var(--gold);text-align:left}
+#events li{position:relative;background:#fff;border:1px solid #f2a81d66;border-radius:14px;padding:1rem;margin-bottom:1rem}
+#events li::before{content:"";position:absolute;left:-1.65rem;top:1.3rem;width:12px;height:12px;border-radius:50%;background:var(--rani)}
+#events time{color:var(--rani);font-weight:600}#events a{color:var(--teal)}
+/* temple background on the opening cover and first page */
+#cover,header{background:linear-gradient(#09323199,#09323166),url(images/background.jpg) center 60%/cover}
+header{text-shadow:0 2px 8px #000}#cover{text-shadow:0 2px 8px #000}
+#toran.custom{animation:none}#toran img{height:min(35vw,220px);object-fit:contain;object-position:top}
+/* dancing doli */
+.dance{position:relative;background:#fff;border-radius:12px;overflow:hidden;padding:1.5rem 0 .5rem;margin:.5rem 0}
+.dance img{display:block;width:100%;transform-origin:50% 90%;animation:jig 1.2s ease-in-out infinite}
+@keyframes jig{0%,100%{transform:translateX(-6px) rotate(-1.5deg)}25%,75%{transform:translateY(-10px)}50%{transform:translateX(6px) rotate(1.5deg)}}
+.dance span{position:absolute;bottom:10%;left:15%;font-size:1.5rem;animation:rise 3s linear infinite}
+.dance span:nth-of-type(2){left:50%;animation-delay:1s}.dance span:nth-of-type(3){left:80%;animation-delay:2s}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-150px) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dance img,.dance span{animation:none!important}}
+/* opening page: blurred temple photo, tap anywhere */
+#cover{background:var(--deep);overflow:hidden;isolation:isolate;cursor:pointer}
+#cover::before{content:"";position:absolute;inset:-30px;z-index:-1;background:linear-gradient(#09323166,#09323188),url(images/background.jpg) center/cover;filter:blur(7px)}
+#cover h1{font-size:clamp(2.8rem,12vw,5.5rem);color:#ffd36b;margin-bottom:1.5rem}
+#openBtn{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+/* light invitation page */
+header{background:linear-gradient(#fffaf5e8,#fffaf5f2),url(images/background.jpg) center/cover;color:var(--ink);text-shadow:none;justify-content:flex-start;padding-top:min(40vw,240px)}
+.om{font-size:2.6rem;color:#b98a3a;line-height:1}
+header h1{font-family:'Dancing Script','Rozha One',cursive;color:var(--rani);font-size:clamp(3.5rem,16vw,6rem);line-height:1.15}
+header h1 span,header h1 small{display:block}header h1 small{font-size:.35em;color:#b98a3a}
+.date b{display:block;font:4rem/1.2 'Rozha One';color:var(--rani)}
+div.photo{height:auto;padding:8px;border-width:2px;background:#fffaf5;overflow:hidden}
+div.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 6px 6px}
+/* garland across the full width, bells in both corners */
+#border{position:absolute;top:0;left:0;width:100%;height:42px;background:url(images/garland.png) repeat-x top/auto 42px;pointer-events:none}
+#border img{position:absolute;top:18px;width:min(34vw,210px);transform-origin:top;animation:sway 3s ease-in-out infinite alternate}
+#border img:first-child{left:0}#border img:last-child{right:0;animation-delay:-1.5s}
+#sound{position:fixed;top:3.8rem;left:.6rem;z-index:10;background:#fff;border-radius:14px;padding:.4rem .6rem;box-shadow:0 4px 16px #0004}
+#sound:not([hidden]){display:flex;align-items:center}#vol{width:120px;accent-color:var(--rani)}
 </style>
 </head>
 <body>
 <button id="lang"></button>
+<button id="music" aria-label="Play or pause music">♫ ▶</button>
+<audio id="song" src="music.mp3" loop autoplay preload="auto"></audio>
+<div id="sound" hidden><button id="mute"></button><input id="vol" type="range" min="0" max="100" value="60" aria-label="Volume"></div>
 <div id="cover">
-  <h2 data-t="invite"></h2>
-  <h1 data-t="names"></h1><br>
+  <h1 data-t="weds"></h1>
   <p><button id="openBtn" data-t="open"></button></p>
 </div>
 <header>
+  <div id="border"><img src="images/bells-left.png" alt=""><img src="images/bells-right.png" alt=""></div>
+  <div class="om">ॐ</div>
   <p data-t="ganesh"></p>
-  <img class="photo" src="images/couple.jpg" alt="">
-  <h1 data-t="names"></h1>
-  <p data-t="dateText"></p>
+  <p data-t="invite"></p>
+  <h1><span data-t="groom"></span><small>&amp;</small><span data-t="bride"></span></h1>
+  <div class="date"><span data-t="day"></span><b>25</b><span data-t="month"></span></div>
   <p data-t="venue"></p>
+  <div class="photo"><img src="images/couple.jpg" alt="Rahul and Priyanka" onerror="this.remove()"></div>
 </header>
 <section><h2 data-t="countTitle"></h2><div id="count"></div></section>
 <section><h2 data-t="storyTitle"></h2><p data-t="story"></p></section>
 <section><h2 data-t="eventsTitle"></h2><div id="events"></div></section>
 <section><h2 data-t="galleryTitle"></h2>
-  <div class="gallery"><img src="images/1.jpg" alt=""><img src="images/2.jpg" alt=""><img src="images/3.jpg" alt=""></div>
+  <div class="gallery"><img src="images/1.jpg" alt="" onerror="this.remove()"><img src="images/2.jpg" alt="" onerror="this.remove()"><img src="images/3.jpg" alt="" onerror="this.remove()"></div>
 </section>
 <section><h2 data-t="venueTitle"></h2><p data-t="venue"></p><a class="btn" id="map" target="_blank" data-t="mapBtn"></a></section>
 <section><h2 data-t="rsvpTitle"></h2><a class="btn" id="rsvp" target="_blank" data-t="rsvpBtn"></a></section>
@@ -58,24 +125,30 @@ footer{background:var(--deep);color:var(--paper);padding:2rem}
 
 <script>
 /* ========= EDIT YOUR DETAILS HERE ========= */
-const WEDDING_DATE = "2027-02-14T19:00:00+05:30";
+const WEDDING_DATE = "2027-01-25T19:00:00+05:30";
 const WHATSAPP = "910000000000";           // country code + number
 const MAP_QUERY = "Your Venue, Your City";
 const TEXT = {
- en:{names:"Groom ♥ Bride",invite:"You are warmly invited",open:"Open invitation",ganesh:"॥ Shri Ganeshaya Namah ॥",
-  dateText:"Sunday, 14 February 2027",venue:"Venue name, City",countTitle:"Counting down",
+ en:{names:"Rahul ♥ Priyanka",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",invite:"Together with our families, we warmly invite you to our wedding",open:"Tap to open",ganesh:"॥ Shri Ganeshaya Namah ॥",
+  dateText:"Monday, 25 January 2027",venue:"Venue name, City",countTitle:"Counting down",
   storyTitle:"Our story",story:"Write a few lines about how you met.",eventsTitle:"Celebrations",
   galleryTitle:"Moments",venueTitle:"How to reach",mapBtn:"Open in Google Maps",rsvpTitle:"Will you join us?",
   rsvpBtn:"Reply on WhatsApp",rsvpMsg:"We will be there!",footer:"With love from both families",
   units:["Days","Hours","Minutes","Seconds"],
-  events:[["Haldi","13 February, 10 am","Venue name"],["Sangeet","13 February, 7 pm","Venue name"],["Wedding","14 February, 7 pm","Venue name"]]},
- hi:{names:"वर ♥ वधू",invite:"आप सादर आमंत्रित हैं",open:"निमंत्रण खोलें",ganesh:"॥ श्री गणेशाय नमः ॥",
-  dateText:"रविवार, 14 फ़रवरी 2027",venue:"स्थान का नाम, शहर",countTitle:"शुभ घड़ी में शेष",
+  events:[["Sat · 23","Saturday, 23 January 2027","Kirtan.jpg",[["17:00","Kirtan at our home","Join us for kirtan and blessings."],["20:00","Dinner","Dinner with family and friends."]]],
+    ["Sun · 24","Sunday, 24 January 2027","mehandi.jpg",[["15:00","Mehandi","Mehandi, music and laughter."]]],
+    ["Mon · 25","Monday, 25 January 2027","Kirtan.jpg",[["19:00","Shadi","The wedding ceremony."]]],
+    ["Tue · 26","Tuesday, 26 January 2027","Griha.jpg",[["06:00","Bidai","The bride sets off in the doli with everyone's blessings.","doli.jpg"],["11:00","Griha Pravesh","Welcoming the bride home."]]]]},
+ hi:{names:"राहुल ♥ प्रियंका",groom:"राहुल",bride:"प्रियंका",day:"सोमवार",month:"जनवरी 2027",weds:"राहुल संग प्रियंका",invite:"हमारे परिवारों की ओर से आपको विवाह में सादर आमंत्रण",open:"खोलने के लिए छुएँ",ganesh:"॥ श्री गणेशाय नमः ॥",
+  dateText:"सोमवार, 25 जनवरी 2027",venue:"स्थान का नाम, शहर",countTitle:"शुभ घड़ी में शेष",
   storyTitle:"हमारी कहानी",story:"आप कैसे मिले, इस बारे में कुछ पंक्तियाँ लिखें।",eventsTitle:"मांगलिक कार्यक्रम",
   galleryTitle:"यादगार पल",venueTitle:"विवाह स्थल",mapBtn:"गूगल मैप पर देखें",rsvpTitle:"क्या आप आएँगे?",
   rsvpBtn:"व्हाट्सऐप पर बताएँ",rsvpMsg:"हम अवश्य आएँगे!",footer:"दोनों परिवारों की ओर से सप्रेम",
   units:["दिन","घंटे","मिनट","सेकंड"],
-  events:[["हल्दी","13 फ़रवरी, सुबह 10 बजे","स्थान का नाम"],["संगीत","13 फ़रवरी, शाम 7 बजे","स्थान का नाम"],["विवाह","14 फ़रवरी, शाम 7 बजे","स्थान का नाम"]]}
+  events:[["शनि · 23","शनिवार, 23 जनवरी 2027","Kirtan.jpg",[["17:00","हमारे घर कीर्तन","कीर्तन और आशीर्वाद के लिए पधारें।"],["20:00","भोजन","परिवार और मित्रों के साथ भोजन।"]]],
+    ["रवि · 24","रविवार, 24 जनवरी 2027","mehandi.jpg",[["15:00","मेहंदी","मेहंदी, संगीत और खुशियाँ।"]]],
+    ["सोम · 25","सोमवार, 25 जनवरी 2027","Kirtan.jpg",[["19:00","शादी","विवाह समारोह।"]]],
+    ["मंगल · 26","मंगलवार, 26 जनवरी 2027","Griha.jpg",[["06:00","विदाई","सबके आशीर्वाद के साथ दुल्हन डोली में विदा होती है।","doli.jpg"],["11:00","गृह प्रवेश","नववधू का घर में स्वागत।"]]]]}
 };
 /* ========================================== */
 const $=s=>document.querySelector(s);
@@ -85,10 +158,30 @@ function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   $("#lang").textContent=lang==="en"?"हिंदी":"English";
-  $("#events").innerHTML=t.events.map(([n,w,p])=>`<div class="event"><h3>${n}</h3><p>${w}<br>${p}</p></div>`).join("");
+  showDays();
   $("#map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(MAP_QUERY);
   $("#rsvp").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.rsvpMsg)}`;
   tick();
+}
+let openDay=-1;   // which date is expanded (-1 = none)
+function showDays(){
+  const days=TEXT[lang].events;
+  const tabs=days.map((d,i)=>`<button class="tab" data-day="${i}" aria-expanded="${i===openDay}">${d[0]}</button>`).join("");
+  let body="";
+  if(openDay>=0){
+    const [,date,img,items]=days[openDay];
+    body=`<p>${date}</p><img class="dayimg" src="images/${img}" alt="" onerror="this.remove()"><ol>`+
+      items.map(([time,title,info,pic])=>`<li><time>${time}</time><h3>${title}</h3><p>${info}</p>${pic?`<div class="dance"><img src="images/${pic}" alt="${title}"><span>🎵</span><span>🌸</span><span>🎶</span></div>`:""}<a target="_blank" href="${calendar(23+openDay,time,title)}">+ ${lang==="en"?"Add to calendar":"कैलेंडर में जोड़ें"}</a></li>`).join("")+"</ol>";
+  }
+  $("#events").innerHTML=`<div class="tabs">${tabs}</div>${body}`;
+  document.querySelectorAll(".tab").forEach(btn=>btn.onclick=()=>{
+    const i=+btn.dataset.day;openDay=openDay===i?-1:i;showDays();
+  });
+}
+function calendar(day,time,title){
+  const start=new Date(`2027-01-${day}T${time}:00+05:30`);
+  const f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${f(start)}/${f(new Date(+start+7200000))}`;
 }
 function tick(){
   let s=Math.max(0,(new Date(WEDDING_DATE)-Date.now())/1000|0);
@@ -103,7 +196,36 @@ function shower(){
   }
 }
 $("#lang").onclick=()=>{lang=lang==="en"?"hi":"en";render()};
-$("#openBtn").onclick=()=>{$("#cover").classList.add("open");shower()};
+$("#cover").onclick=()=>{$("#cover").classList.add("open");shower()};
+// flowers burst wherever you click or tap
+addEventListener("click",e=>{
+  if(!e.clientX&&!e.clientY)return;
+  for(let i=0;i<8;i++){
+    const f=document.createElement("span");f.className="bloom";f.textContent=["🌸","🌼","🌺"][i%3];
+    const a=i*Math.PI/4;
+    f.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--x:${Math.cos(a)*70}px;--y:${Math.sin(a)*70}px`;
+    f.onanimationend=()=>f.remove();document.body.append(f);
+  }
+});
+// use your images when present, otherwise keep the built-in designs
+function custom(file,id,done){
+  const img=new Image();img.alt="";
+  img.onload=()=>{img.id=id;done(img)};
+  img.src="images/"+file;
+}
+custom("rotate.jpg","rotate",img=>{$("header").classList.add("custom");$("header").prepend(img)});
+
+// music: plays by default; browsers that block it start it on the first tap
+const song=$("#song");
+song.volume=.6;
+const play=()=>song.play().catch(()=>{});
+const label=()=>{const off=song.muted||song.paused;$("#music").textContent=off?"🔇":"🔊";$("#mute").textContent=off?"Unmute":"Mute"};
+song.onplay=song.onpause=song.onvolumechange=label;
+play();label();
+addEventListener("click",e=>{if(!e.target.closest("#music,#sound"))play()},{once:true,capture:true});
+$("#music").onclick=()=>$("#sound").hidden=!$("#sound").hidden;
+$("#mute").onclick=()=>{if(song.paused){song.muted=false;play()}else song.muted=!song.muted};
+$("#vol").oninput=e=>{song.volume=e.target.value/100;song.muted=false;play()};
 render();setInterval(tick,1000);
 </script>
 </body>
