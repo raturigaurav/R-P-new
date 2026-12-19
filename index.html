@@ -125,17 +125,30 @@ section:has(>.mus){padding-bottom:7.5rem}
 .mL{left:.5rem}.mR{right:.5rem}.mR{animation-delay:-.7s}
 @keyframes play{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.mus{animation:none}}
-/* scene: your picture with a flickering fire, falling petals and a slow zoom */
-#scene{position:relative;width:100%;max-width:520px;margin:0 auto;border:3px solid #d9a63f;border-radius:170px 170px 14px 14px;overflow:hidden;box-shadow:0 12px 30px #0004;background:none;line-height:0}
-#scene img{width:100%;display:block;animation:kb 20s ease-in-out infinite alternate;transform-origin:70% 60%}
-@keyframes kb{to{transform:scale(1.07)}}
-.fire{position:absolute;left:27%;top:74%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffb34780,#ff7a1840 45%,transparent 70%);mix-blend-mode:screen;animation:fl .35s ease-in-out infinite alternate}
-@keyframes fl{to{opacity:.55;scale:1.18}}
-#petals{position:absolute;inset:0;pointer-events:none}
-#petals b{position:absolute;top:-4%;width:9px;height:12px;border-radius:80% 0;opacity:0;animation:drift linear infinite}
-@keyframes drift{10%{opacity:.95}to{transform:translate(30px,115vh) rotate(420deg);opacity:.2}}
-#cap{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .5rem .6rem;line-height:1.3;color:#fff;font:600 .9rem Mukta,sans-serif;background:linear-gradient(transparent,#000a)}
-@media(prefers-reduced-motion:reduce){#scene img,.fire,#petals b{animation:none}}
+/* saat phere animation */
+#phere-wrap{max-width:560px;margin:1rem auto 0}
+#stage{width:100%;display:block;border-radius:200px 200px 16px 16px;border:3px solid #d9a63f;background:#fbeadf;box-shadow:0 14px 34px #6b3b0030}
+.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.gr{transform-box:fill-box;transform-origin:50% 0;animation:swing 3s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.f1,.f2,.f3{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
+.f2{animation-duration:.33s}.f3{animation-duration:.27s}
+@keyframes flick{from{transform:scale(.94,1.04) skewX(-3deg)}to{transform:scale(1.04,.9) skewX(3deg)}}
+.gl{animation:pulse 1.4s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.6}}
+.em{opacity:0;animation:ember 3s linear infinite}
+@keyframes ember{15%{opacity:.95}to{opacity:0;transform:translate(var(--dx),-80px)}}
+.pt{transform:translate(var(--x),-12px) scale(var(--s));animation:fall linear infinite}
+@keyframes fall{to{transform:translate(calc(var(--x) + var(--w)),440px) scale(var(--s)) rotate(500deg)}}
+.paused *{animation-play-state:paused!important}
+.ctrl{display:flex;align-items:center;gap:.8rem;justify-content:center;margin-top:.9rem}
+#pp{width:42px;height:42px;padding:0;margin:0;border-radius:50%;background:var(--rani);color:#fff;font-size:1rem}
+#prog{display:flex;gap:.35rem;list-style:none;padding:0}
+#prog button{width:34px;height:34px;padding:0;margin:0;background:#fff;border:2px solid #e3c071;color:var(--teal)}
+#prog button.cur{background:#ffe9a8;border-color:var(--rani)}#prog button.done{background:var(--rani);border-color:var(--rani);color:#fff}
+#tip{min-height:4.2rem;margin-top:.6rem}#tip b{display:block;color:var(--rani)}#tip.done b{font-size:1.1rem}#tip span{display:block;animation:rise2 .6s ease}
+@keyframes rise2{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.sw,.gr,.f1,.f2,.f3,.gl,.em,.pt{animation:none}}
 </style>
 </head>
 <body>
@@ -166,7 +179,8 @@ section:has(>.mus){padding-bottom:7.5rem}
 </section>
 <section><h2 data-t="venueTitle"></h2><p data-t="venue"></p><a class="btn" id="map" target="_blank" data-t="mapBtn"></a></section>
 <section><h2 data-t="rsvpTitle"></h2><a class="btn" id="rsvp" target="_blank" data-t="rsvpBtn"></a></section>
-<section id="phere"><img class="mus mR" src="images/ransingha.png" alt="Ransingha player"><h2 data-t="phereTitle"></h2><p data-t="blessing"></p><div id="scene"><img src="images/phere.jpg" alt="The couple taking saat phere before the Triyuginarayan temple"><i class="fire"></i><div id="petals"></div><span id="cap" data-t="temple"></span></div><p id="round"></p></section>
+<section id="phere"><img class="mus mR" src="images/ransingha.png" alt="Ransingha player"><h2 data-t="phereTitle"></h2><p data-t="blessing"></p><div id="phere-wrap"><svg id="stage" viewBox="0 0 480 412" role="img" aria-label="Saat phere: the couple walks seven rounds around the sacred fire"></svg><div class="ctrl"><button id="pp" type="button"></button><ol id="prog"></ol></div><p id="tip"></p></div>
+</section>
 <footer data-t="footer"></footer>
 
 <script>
@@ -281,15 +295,147 @@ $("#vol").oninput=e=>{song.volume=e.target.value/100;song.muted=false;play()};
   img.src=`images/couple.${exts[0]}`;
 })();
 render();setInterval(tick,1000);
-// saat phere: petals fall over the scene and the count moves from 1 to 7
+// saat phere: painted mandap, pandit ji, families and the couple's seven rounds
 (()=>{
-  const box=$("#petals");
-  box.innerHTML=Array.from({length:26},(_,i)=>`<b style="left:${(i*37)%96+2}%;animation-delay:${-i*.55}s;animation-duration:${7+i%5}s;background:${["#ffb020","#e8476f","#ffd9a0"][i%3]}"></b>`).join("");
-  let n=0;
-  const show=()=>{$("#round").textContent=`${TEXT[lang].phera} ${n%7+1} / 7`;};
-  show();
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{n++;show()},4000);
+const svg=$("#stage"),CX=240,CY=336,RX=100,RY=30,WALK=7,REST=1.7,CYC=WALK+REST,SEVEN=7*CYC,D=[];
+let uid=0;
+const grad=(c1,c2)=>{const id="g"+(++uid);D.push(`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`);return `url(#${id})`};
+const rnd=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const PH={
+ en:[["Annam","Nourishment — we promise to provide for each other"],["Shakti","Strength — to stay healthy in body, mind and spirit"],["Dhan","Prosperity — to earn and share honestly"],["Sukh","Happiness — to respect and cherish each other's family"],["Santaan","Children — to raise a loving, worthy family"],["Ayu","Long life — to keep each other in good health"],["Mitrata","Friendship — to stay loyal companions for life"]],
+ hi:[["अन्न","पोषण — एक-दूसरे का पालन-पोषण करने का वचन"],["बल","शक्ति — तन, मन और आत्मा से स्वस्थ रहने का वचन"],["धन","समृद्धि — ईमानदारी से कमाने और बाँटने का वचन"],["सुख","सुख — एक-दूसरे के परिवार का सम्मान करने का वचन"],["संतान","संतान — स्नेहमय परिवार बनाने का वचन"],["आयु","दीर्घायु — एक-दूसरे के स्वास्थ्य का ध्यान रखने का वचन"],["मित्रता","मित्रता — जीवन भर के साथी बने रहने का वचन"]]};
+const UI={en:{c:"complete",p:"Phera",pl:"Pause",pp:"Play"},hi:{c:"पूर्ण",p:"फेरा",pl:"रोकें",pp:"चलाएँ"}};
+// flower symbols
+const petals=(n,r,rx,ry,f,off=0)=>Array.from({length:n},(_,i)=>`<ellipse transform="rotate(${i*360/n+off}) translate(0 -${r})" rx="${rx}" ry="${ry}" fill="${f}"/>`).join("");
+const SYM=`<g id="fMg"><circle r="8.5" fill="#c86a00" opacity=".35"/>${petals(12,5.6,2.8,4.4,"#f39a16")}${petals(9,3.8,2.4,3.4,"#ffbf2e",12)}<circle r="2" fill="#b85a00"/></g>
+<g id="fRs"><circle r="8" fill="#9d1239"/><circle r="6.2" fill="#d12a58"/><circle r="4.4" fill="#b01b49" stroke="#ef6b93" stroke-width=".6"/><path d="M-2.4 0a2.4 2.4 0 1 1 2.4 2.4M-4.6 0a4.6 4.6 0 1 1 4.6 4.6" fill="none" stroke="#ff9dbb" stroke-width=".7"/></g>
+<g id="fJs">${petals(6,3.8,2.2,3.6,"#fffdf4")}<circle r="1.4" fill="#f4d35e"/></g>
+<g id="lf"><path d="M0 0C5 -4 12 -4 16 0C12 4 5 4 0 0Z" fill="#3c8c3a"/><path d="M0 0H15" stroke="#9fd36a" stroke-width=".7"/></g>`;
+const fl=(t,x,y,s=1,r=0)=>`<use href="#${t}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${s})"/>`;
+const G1=`url(#gold)`;
+// ---------- people ----------
+function person(o){
+  const gm=grad(o.c1,o.c2),sk=o.sk||"#e8b48a",hr=o.hr||"#24150d",ac=o.ac||"#d9a63f",fem=o.k==="f"||o.k==="bride",sit=o.pose==="sit";
+  let s=`<ellipse cy="1" rx="${sit?24:16}" ry="3" fill="#3a2418" opacity=".14"/>`;
+  if(o.k==="bride") s+=`<path d="M0 -86Q-12 -84 -11 -70Q-15 -48 -13 -24L13 -24Q15 -48 11 -70Q12 -84 0 -86Z" fill="#9c0f1f" opacity=".92"/>`;
+  else if(o.dup) s+=`<path d="M-8.5 -80Q-12.5 -72 -11 -64Q-14 -52 -11 -38L-4 -44Q-6 -60 -5 -72Z" fill="${o.dup}" opacity=".9"/><path d="M8.5 -80Q12.5 -72 11 -64Q14 -52 11 -38L4 -44Q6 -60 5 -72Z" fill="${o.dup}" opacity=".9"/>`;
+  if(sit) s+=`<path d="M-25 -4Q0 6 25 -4Q20 -18 10 -26H-10Q-20 -18 -25 -4Z" fill="${gm}"/><path d="M-25 -4Q0 6 25 -4" stroke="${ac}" stroke-width="1.4" fill="none"/>`;
+  else if(o.k==="pandit") s+=`<path d="M-15 0Q0 3 15 0L11 -36H-11Z" fill="${gm}"/><path d="M-3 0V-36M3 0V-36" stroke="#fff6dc" stroke-width="1.2" opacity=".5"/>`;
+  else if(fem) s+=`<path d="M-18 0C-14 -14 -12 -30 -11 -40H11C12 -30 14 -14 18 0Q0 3 -18 0Z" fill="${gm}"/><path d="M-18 0Q0 3 18 0L17 -4.5Q0 -1.5 -17 -4.5Z" fill="${ac}"/><path d="M-6 -2V-38M0 -1V-38M6 -2V-38" stroke="#fff" stroke-width=".6" opacity=".18"/>`;
+  else s+=`<path d="M-8 0V-30H8V0H2.4V-28H-2.4V0Z" fill="#f6efe2"/><path d="M-9 0h6v2.5h-6ZM3 0h6v2.5H3Z" fill="#4a2e1a"/>`;
+  const sh=fem?10:12;
+  if(fem||o.k==="pandit"){
+    const top=o.k==="pandit"?"#f1c27d":(o.bl||ac);
+    s+=`<path d="M-${sh} -39Q-${sh+1} -56 -8.5 -62H8.5Q${sh+1} -56 ${sh} -39Z" fill="${fem?top:sk}"/>`;
+    if(o.k==="pandit") s+=`<path d="M-9 -62L9 -40" stroke="#fffaf0" stroke-width="1.6"/><path d="M-11 -61Q0 -52 12 -62L10 -52Q0 -46 -10 -52Z" fill="#f6a21a" opacity=".92"/>`;
+    else s+=`<path d="M-${sh} -42H${sh}" stroke="${ac}" stroke-width="1.6"/>`;
+  } else {
+    s+=`<path d="M-12 -62L-14 -25Q0 -20 14 -25L12 -62Q0 -66 -12 -62Z" fill="${gm}"/><path d="M0 -62V-24" stroke="${ac}" stroke-width="1.6"/>${[-56,-48,-40,-32].map(y=>`<circle cy="${y}" r="1.2" fill="${ac}"/>`).join("")}<path d="M-12 -62L-14 -25Q-8 -22 -5 -22L-6 -60Z" fill="#fff" opacity=".13"/>`;
+    if(o.k==="groom") s+=`<path d="M-12 -61Q-18 -50 -14 -30" stroke="#e5658f" stroke-width="3.4" fill="none" opacity=".95"/><path d="M12 -62Q0 -50 -12 -34" stroke="#e5658f" stroke-width="2.6" fill="none" opacity=".9"/>`;
+  }
+  const arm=(sd)=>{const x=sd*sh;let e,h;
+    if(o.pose==="bless"){e=[sd*18,-70];h=[sd*19,-81]} else if(o.pose==="ritual"&&sd>0){e=[24,-50];h=[28,-46]} else {e=[sd*13,-50];h=[sd*12.5,-38]}
+    const sl=o.sleeve||o.c1;return `<path d="M${x} -60Q${e[0]} ${e[1]} ${h[0]} ${h[1]}" stroke="${sl}" stroke-width="4.2" stroke-linecap="round" fill="none"/><circle cx="${h[0]}" cy="${h[1]}" r="2.5" fill="${sk}"/>`};
+  s+=arm(-1)+arm(1);
+  if(o.pose==="ritual") s+=`<path d="M28 -46L38 -36" stroke="#d9a63f" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="40" cy="-34" rx="3.4" ry="2" fill="#d9a63f"/>`;
+  s+=`<rect x="-2.6" y="-67" width="5.2" height="6" fill="${sk}"/><ellipse cy="-71.5" rx="6.8" ry="8" fill="${sk}"/>`;
+  if(o.k==="groom") s+=`<path d="M-9.5 -74Q-11 -89 0 -91Q11 -89 9.5 -74Q0 -80 -9.5 -74Z" fill="#e5658f"/><path d="M-8 -77Q0 -84 8 -77M-6 -82Q0 -87 6 -82" stroke="#b83a68" stroke-width=".9" fill="none"/><path d="M0 -90q-2 -8 3 -12" stroke="#d9a63f" stroke-width="1.4" fill="none"/><circle cx="0" cy="-86.5" r="2.2" fill="#d9a63f"/>`;
+  else if(o.k==="pandit") s+=`<path d="M-4.8 -67Q0 -57 4.8 -67Q0 -64 -4.8 -67Z" fill="#efe9df"/><path d="M-5 -76.5h10" stroke="#e27d18" stroke-width="1.4"/><path d="M0 -79v5" stroke="#c4162e" stroke-width="1.2"/>`;
+  else if(o.k==="bride") s+=`<path d="M-7.4 -73Q-8.5 -83 0 -84Q8.5 -83 7.4 -73Q3 -78 0 -78Q-3 -78 -7.4 -73Z" fill="${hr}"/><circle cy="-77.5" r="1.2" fill="#d9a63f"/><path d="M-6 -58Q0 -52 6 -58" stroke="#e8c15a" stroke-width="1.3" fill="none"/><circle cy="-67" r=".7" fill="#e8c15a"/>`;
+  else s+=`<path d="M-7.4 -73Q-8.5 -83 0 -84Q8.5 -83 7.4 -73Q3 -78 0 -78Q-3 -78 -7.4 -73Z" fill="${hr}"/>`+(fem?`<circle cy="-85" r="3.6" fill="${hr}"/>`:"");
+  s+=`<path d="M-3.8 -72h2.2M1.6 -72h2.2" stroke="#3a2418" stroke-width=".8" stroke-linecap="round" opacity=".55"/><path d="M-1.4 -66.6q1.4 1 2.8 0" stroke="#a5503c" stroke-width=".7" fill="none" opacity=".65"/>`;
+  if(fem) s+=`<circle cy="-74.6" r=".9" fill="#c4162e"/>`;
+  return s;
+}
+const place=(o,x,y,sc,d)=>`<g transform="translate(${x} ${y}) scale(${sc})"><g class="sw" style="animation-delay:${d}s">${person(o)}</g></g>`;
+// ---------- static scene ----------
+const pillar=x=>`<rect x="${x-5}" y="120" width="10" height="190" rx="4" fill="${G1}"/><rect x="${x-9}" y="302" width="18" height="9" rx="2" fill="${G1}"/>`+Array.from({length:12},(_,i)=>fl(["fMg","fRs","fMg","fJs"][i%4],x+(i%2?-3:3),132+i*15,.95,i*30)).join("");
+const bez=(t)=>{const a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;return [a*96+b*240+c*384,a*128+b*6+c*128]};
+let arch=`<path d="M96 128Q240 6 384 128" stroke="${G1}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+for(let i=0;i<=22;i++){const [x,y]=bez(i/22);arch+=`<g transform="translate(${x} ${y}) rotate(${-40+i*3.6})"><use href="#lf" x="-6" y="3"/><use href="#lf" x="-6" y="-9" transform="scale(1 -1)"/></g>`}
+for(let i=0;i<=22;i++){const [x,y]=bez(i/22);arch+=fl(["fMg","fRs","fJs","fMg"][i%4],x,y,1.05+.12*(i%2),i*40)}
+const swing=[.1,.18,.27,.36,.45,.55,.64,.73,.82,.9];
+let gar="";swing.forEach((t,k)=>{const [x,y]=bez(t),L=34+Math.round(rnd(k)*34);let b=`<path d="M0 0V${L}" stroke="#a8864a" stroke-width=".8"/>`;for(let j=6;j<L;j+=8)b+=`<circle cy="${j}" r="3.2" fill="${j%16?"#fffaf0":"#f7e7c4"}" stroke="#e5d3a6" stroke-width=".5"/>`;b+=fl("fMg",0,L+6,.8);gar+=`<g transform="translate(${x} ${y+3})"><g class="gr" style="animation-delay:-${(k*.43).toFixed(2)}s">${b}</g></g>`});
+const chair=x=>`<g transform="translate(${x} 276)"><rect x="-19" y="-54" width="38" height="52" rx="9" fill="${G1}"/><rect x="-14" y="-48" width="28" height="40" rx="6" fill="#8e1523"/><rect x="-22" y="-12" width="44" height="12" rx="4" fill="${G1}"/><rect x="-20" y="0" width="4" height="12" fill="#a8741c"/><rect x="16" y="0" width="4" height="12" fill="#a8741c"/></g>`;
+const mountains=`<path d="M0 205L45 150L78 185L128 118L182 190L232 140L282 196L338 128L392 192L436 150L480 200V260H0Z" fill="#b9cbe0" opacity=".55"/><path d="M0 228L60 178L110 214L170 160L236 222L310 170L372 218L430 176L480 220V262H0Z" fill="#9fb9a2" opacity=".6"/><path d="M128 118L112 138L128 132L140 144ZM338 128L322 148L338 142L350 154Z" fill="#fff" opacity=".7"/>`;
+const bgLayer=`<rect width="480" height="412" fill="url(#sky)"/>${mountains}<rect y="250" width="480" height="162" fill="url(#ground)"/><ellipse cx="${CX}" cy="${CY+4}" rx="158" ry="48" fill="#b3212a" opacity=".2"/><ellipse cx="${CX}" cy="${CY+4}" rx="158" ry="48" fill="none" stroke="#d9a63f" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>${chair(190)}${chair(290)}${pillar(100)}${pillar(380)}${arch}`;
+const mandapPeople=place({k:"f",c1:"#2f8f62",c2:"#1b5a3c",ac:"#e9c46a",bl:"#e9c46a",hr:"#d9d6d0",dup:"#2f8f62",pose:"sit"},190,270,.9,0)+place({k:"m",c1:"#f6ecd0",c2:"#d8c391",ac:"#b9892b",hr:"#e5e1da",pose:"sit"},290,270,.9,-.7);
+const fam=[
+ [{k:"f",c1:"#d4562f",c2:"#9a2f14",ac:"#f0c35a",bl:"#f0c35a",dup:"#f0c35a",pose:"bless"},30,356,1,0],
+ [{k:"m",c1:"#9ec9ef",c2:"#5b8fc4",ac:"#f0d27a",pose:"bless"},58,338,.94,-.4],
+ [{k:"f",c1:"#7d3c98",c2:"#4d1f63",ac:"#f0c35a",bl:"#f0c35a",dup:"#7d3c98",pose:"bless"},82,322,.88,-1],
+ [{k:"m",c1:"#f6d8a8",c2:"#d9a766",ac:"#a66f1e",pose:"bless"},428,356,1,-.2],
+ [{k:"f",c1:"#1e8a8a",c2:"#0f5656",ac:"#f0c35a",bl:"#f0c35a",dup:"#1e8a8a",pose:"bless"},402,338,.94,-.8],
+ [{k:"f",c1:"#d83a6a",c2:"#9c1c45",ac:"#f0c35a",bl:"#f0c35a",dup:"#d83a6a",pose:"bless"},376,322,.88,-.3]
+].map(a=>place(...a)).join("");
+const pandit=place({k:"pandit",c1:"#f39a22",c2:"#d4720e",ac:"#fff2cf",sk:"#d99d73",pose:"ritual"},112,368,.95,-.5)+`<g transform="translate(150 372)"><ellipse rx="15" ry="4.5" fill="#d9a63f"/><ellipse cy="-2" rx="11" ry="3" fill="#8e1523"/>${fl("fMg",-4,-5,.6)}${fl("fRs",4,-5,.5)}</g>`;
+const tier=(w,h,y,c)=>`<path d="M-${w} ${y}V${y-h}A${w} ${w*.28} 0 0 0 ${w} ${y-h}V${y}A${w} ${w*.28} 0 0 1 -${w} ${y}Z" fill="${c}"/><ellipse cy="${y-h}" rx="${w}" ry="${w*.28}" fill="#f2cd6a"/>`;
+let embers="";for(let i=0;i<16;i++)embers+=`<circle class="em" cx="${(rnd(i+3)*26-13).toFixed(1)}" cy="-30" r="${(.9+rnd(i)*1.2).toFixed(1)}" fill="#ffb347" style="--dx:${(rnd(i+9)*40-20).toFixed(0)}px;animation-delay:-${(rnd(i+5)*3).toFixed(2)}s;animation-duration:${(2.2+rnd(i+1)*1.8).toFixed(2)}s"/>`;
+const flame=(k,sc,cls)=>`<path class="${cls}" transform="scale(${sc})" d="M0 -46C14 -30 19 -16 11 -6Q0 3 -11 -6C-19 -16 -10 -28 0 -46Z" fill="url(#fl${k})"/>`;
+const agni=`<g id="agni" transform="translate(${CX} ${CY})"><ellipse rx="70" ry="22" cy="-18" fill="url(#glow)" class="gl"/>${tier(46,8,9,grad("#a8741c","#6e4a0a"))}${tier(36,8,1,grad("#d9a63f","#8a5a10"))}${tier(26,7,-7,grad("#f2cd6a","#a8741c"))}<ellipse cy="-14" rx="22" ry="6" fill="#4a2410"/><path d="M-14 -14l28-2M-12 -17l24 3" stroke="#7a3d16" stroke-width="3" stroke-linecap="round"/><g transform="translate(0 -14)">${flame(1,1,"f1")}${flame(2,.72,"f2")}${flame(3,.42,"f3")}</g>${embers.replace(/cy="-30"/g,'cy="-40"')}</g>`;
+let pet="";for(let i=0;i<30;i++)pet+=`<path class="pt" d="M0 -5C4 -3 4 3 0 5C-4 3 -4 -3 0 -5Z" fill="${["#f6a21a","#e8476f","#ffe2b8","#ff8fb0"][i%4]}" style="--x:${(rnd(i)*470).toFixed(0)}px;--w:${(rnd(i+7)*60-30).toFixed(0)}px;--s:${(.8+rnd(i+2)*.9).toFixed(2)};animation-delay:-${(rnd(i+4)*10).toFixed(1)}s;animation-duration:${(7+rnd(i+6)*6).toFixed(1)}s"/>`;
+// couple
+const groomO={k:"groom",c1:"#ecd9a8",c2:"#c9a45a",ac:"#9a6e1a",sk:"#e2a67e",sleeve:"#dcc58c"};
+const brideO={k:"bride",c1:"#c4161f",c2:"#7a0a18",ac:"#e8c15a",bl:"#a50f1d",sk:"#e8b48a",sleeve:"#b0121e",pose:"down"};
+const defs=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cfe6f4"/><stop offset=".6" stop-color="#fbeadf"/></linearGradient><linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6dfca"/><stop offset="1" stop-color="#e3bf9a"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".55" stop-color="#e0aa3c"/><stop offset="1" stop-color="#9c6a16"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a18" stop-opacity="0"/></radialGradient><linearGradient id="fl1" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#e03a10"/><stop offset="1" stop-color="#ffa21f"/></linearGradient><linearGradient id="fl2" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ff8a1a"/><stop offset="1" stop-color="#ffd24a"/></linearGradient><linearGradient id="fl3" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#fffbe0"/></linearGradient><filter id="wc" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .22 0"/></filter>${SYM}@D@</defs>`;
+const couple=`<g id="behind"></g>${agni}<g id="front"></g>`;
+const groomEl=`<g id="gm"><g class="sw">${person(groomO)}</g></g>`,brideEl=`<g id="br"><g class="sw" style="animation-delay:-.6s">${person(brideO)}</g></g>`;
+const knotEl=`<g id="kn"><path id="a1" fill="none" stroke-linecap="round"/><path id="a2" fill="none" stroke-linecap="round"/><path id="a3" fill="none" stroke-linecap="round"/><path id="a4" fill="none" stroke-linecap="round"/><path id="rb" fill="none" stroke="#e5558a" stroke-width="3" stroke-linecap="round"/><path id="rb2" fill="none" stroke="#f3c75a" stroke-width="1" stroke-linecap="round"/><g id="nt"><circle r="3.6" fill="#d9a63f"/><use href="#fMg" transform="scale(.5)"/></g></g>`;
+svg.innerHTML=defs.replace("@D@",D.join(""))+`<g filter="url(#wc)">${bgLayer}</g>${mandapPeople}<g>${gar}</g>${fam}${pandit}${couple}<g>${pet}</g><rect width="480" height="412" filter="url(#paper)" pointer-events="none"/>`;
+svg.querySelector("#behind").append(); // layers exist
+const behind=svg.querySelector("#behind"),front=svg.querySelector("#front"),gm=document.createRange().createContextualFragment(`<svg xmlns="http://www.w3.org/2000/svg">${groomEl}${brideEl}${knotEl}</svg>`).firstChild;
+const G=gm.querySelector("#gm"),B=gm.querySelector("#br"),K=gm.querySelector("#kn");
+front.append(B,G,K);
+// ---------- controls ----------
+const prog=$("#prog"),tip=$("#tip"),pp=$("#pp");
+prog.innerHTML=[1,2,3,4,5,6,7].map(n=>`<li><button data-n="${n-1}">${n}</button></li>`).join("");
+let playing=!matchMedia("(prefers-reduced-motion:reduce)").matches,t=0,gOff=0,bOff=1,last=performance.now(),key="",tkey="";
+const setPlay=p=>{playing=p;svg.classList.toggle("paused",!p);pp.textContent=p?"❚❚":"▶";pp.setAttribute("aria-label",UI[lang][p?"pl":"pp"])};
+pp.onclick=()=>setPlay(!playing);setPlay(playing);
+prog.onclick=e=>{const b=e.target.closest("button");if(b){t=+b.dataset.n*CYC+.01;frame(performance.now(),true)}};
+const ease=x=>.5*x+.5*(1-Math.cos(Math.PI*x))/2;
+const sm=x=>x*x*(3-2*x);
+function put(el,x,y,s,r){el.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${s.toFixed(3)})`)}
+function frame(now,force){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing)t=(t+dt)%SEVEN;
+  const r=Math.floor(t/CYC),u=t-r*CYC,walking=u<WALK,x=walking?ease(u/WALK):1;
+  const L=Math.PI/2+x*2*Math.PI;
+  const tg=r>=4?1:0;gOff+=(tg-gOff)*Math.min(1,dt*2.4);bOff+=((1-tg)-bOff)*Math.min(1,dt*2.4);
+  const D1=.62,bob=walking&&playing?Math.abs(Math.sin(t*7))*-1.6:0,sway=playing?Math.sin(t*1.3)*.8:0;
+  const bf=1+.2*Math.sin(Math.PI*(1-bOff)),gf=1+.2*Math.sin(Math.PI*gOff);
+  const gt=L-D1*gOff,bt=L-D1*bOff;
+  const gp={x:CX+Math.cos(gt)*RX*gf,y:CY+Math.sin(gt)*RY*gf+4},bp={x:CX+Math.cos(bt)*RX*bf,y:CY+Math.sin(bt)*RY*bf+4};
+  gp.s=.9+.16*Math.sin(gt);bp.s=.9+.16*Math.sin(bt);
+  put(G,gp.x,gp.y+bob,gp.s*1.02,sway);put(B,bp.x,bp.y+bob*.8,bp.s*.97,-sway);
+  const order=[[G,gp],[B,bp]].sort((a,b)=>a[1].y-b[1].y);
+  const k=order.map(o=>o[0].id+(o[1].y<CY+4?"b":"f")).join();
+  if(k!==key){key=k;order.forEach(o=>(o[1].y<CY+4?behind:front).append(o[0]));((order[1][1].y<CY+4)?behind:front).append(K)}
+  // hands + gathbandhan
+  const lft=gp.x<bp.x?gp:bp,rgt=lft===gp?bp:gp,sl=lft===gp?"#dcc58c":"#b0121e",sr=lft===gp?"#b0121e":"#dcc58c";
+  const mx=(lft.x+rgt.x)/2,my=(lft.y+rgt.y)/2-34*(lft.s+rgt.s)/2;
+  const arm=(a,b,s,sx)=>{const sy=b.y-58*b.s,x0=b.x+sx*9*b.s;return `M${x0.toFixed(1)} ${sy.toFixed(1)}Q${(x0+(mx-x0)*.3).toFixed(1)} ${(sy+14*b.s).toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`};
+  const A=(id,d,c,w,dash)=>{const e=K.querySelector(id);e.setAttribute("d",d);e.setAttribute("stroke",c);e.setAttribute("stroke-width",w);e.setAttribute("pathLength",100);e.setAttribute("stroke-dasharray",dash)};
+  const dl=arm(0,lft,0,1),dr=arm(0,rgt,0,-1);
+  A("#a1",dl,sl,4.2*lft.s,"60 100");A("#a2",dl,"#e2a67e",3.2*lft.s,"0 58 42 100");A("#a3",dr,sr,4.2*rgt.s,"60 100");A("#a4",dr,"#e2a67e",3.2*rgt.s,"0 58 42 100");
+  const gs=(lft.x+lft.s*2),ys=lft.y-52*lft.s,xe=rgt.x,ye=rgt.y-52*rgt.s;let d=`M${gs.toFixed(1)} ${ys.toFixed(1)}`;
+  const kx=mx,ky=my+16;
+  for(let i=1;i<=12;i++){const q=i/12,px=gs+(xe-gs)*q,py=ys+(ye-ys)*q+Math.sin(q*Math.PI)*(ky-(ys+ye)/2)+Math.sin(t*4+i*.8)*3.2*Math.sin(q*Math.PI);d+=`L${px.toFixed(1)} ${py.toFixed(1)}`}
+  K.querySelector("#rb").setAttribute("d",d);K.querySelector("#rb2").setAttribute("d",d);K.querySelector("#nt").setAttribute("transform",`translate(${kx.toFixed(1)} ${(ky+Math.sin(t*4)*1).toFixed(1)})`);
+  // labels
+  const n=r+1,ph=PH[lang][r],tk=n+(walking?"w":"d")+lang+(r>=4?1:0);
+  if(tk!==tkey||force){tkey=tk;
+    tip.className=walking?"":"done";
+    tip.innerHTML=walking?`<b>${UI[lang].p} ${n} / 7 · ${ph[0]}</b>`:`<b>${UI[lang].p} ${n} ${UI[lang].c} · ${ph[0]}</b><span>${ph[1]}</span>`;
+    prog.querySelectorAll("button").forEach((b,i)=>{b.className=i<r||(i===r&&!walking)?"done":i===r?"cur":""});
+  }
+  if(playing||force===true)requestAnimationFrame(frame);
+}
+window.__phere=()=>{requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+setInterval(()=>{if(!playing)frame(performance.now(),"once")},400);
 })();
+
 </script>
 </body>
 </html>
